@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício</title>
+</head>
+<body>
+    <h1>Javascript</h1>
+    <label for="v1">Informe o 1º valor</label>
+    <input type="number" name="v1" id="v1">
+    
+    <label for="v2">Informe o 2º valor</label>
+    <input type="number" name="v2" id="v2">
+
+    <button onclick="somar()">Calcular</button>
+    <p>Resultado: <span id="res"></span></p>
+    <script>
+        async function somar(){ // async = ele não vai congelar a página
+            let v1 = document.getElementById("v1").value;
+            let v2 = document.getElementById("v2").value;
+
+            const r = await fetch("http://localhost:3000/somar", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({v1,v2})
+            }); // Vai enviar a requisição e a constante r vai ficar esperando o resultado que irá vir de algum lugar
+            const dados = await r.json(); //await = espere o r receber o valor, que também está esperando o dado
+
+            document.getElementById("res").innerHTML = dados.resultado;
+            document.getElementById("v1").value = "";
+            document.getElementById("v2").value = "";
+        }
+    </script>
+</body>
+</html>
